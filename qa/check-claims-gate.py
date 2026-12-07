@@ -31,8 +31,23 @@ ICM_NAMES = ["Van Clief", "McDermott", "2603.16021"]
 # on the live site under Kennan's explicit 2026-08-13 naming and quote approval,
 # recorded in projects/BidStrike/messaging/CLAIMS.md, and check-bidstrike-surfaces.py
 # may depend on it. Adding it here would break a legitimate, approved use.
+#
+# 2026-12-07 (LinkedIn v2 alignment, Rodney's rulings): "One Life Group" and
+# "Leap Development" LEFT this list, each under a SCOPED approval that the
+# SCOPED_CLIENTS check below enforces:
+#   - One Life Group: Andrew gave an informal OK to name it. Name only, NEVER a
+#     member-growth number, so a sentence naming it may carry no digits.
+#   - Leap Development: Justin approved exactly "130 nominations against a target
+#     of 30". A sentence naming Leap must carry that phrase and no other number.
+# ADDED the same day: Stablecore (the former employer stays unnamed on this site;
+# its work is referenced as "a banking-infrastructure fintech") and the 2414
+# Ministries board seat, which must NEVER appear (security for global ministry
+# partners).
 NEVER_ON_SITE = ["Andrew Mulford", "Justin Dorroh", "Jacob Earls", "Kennan Westbrook",
-                 "Clark Contractors", "One Life Group", "Leap Development"]
+                 "Clark Contractors", "Stablecore", "StableCore", "2414",
+                 "Twenty Four Fourteen", "twentyfourfourteen"]
+
+LEAP_APPROVED = "130 nominations against a target of 30"
 
 def claim_context(html):
     """Strip the contexts where naming a person is a CONSENTED RELATIONSHIP rather
@@ -54,7 +69,27 @@ def claim_context(html):
     return out
 
 
+def visible_sentences(html):
+    """Tag-stripped text of the claim context, split into sentences."""
+    txt = re.sub(r"<!--.*?-->", " ", html, flags=re.S)
+    txt = re.sub(r"<(script|style)\b.*?</\1>", " ", txt, flags=re.S)
+    txt = re.sub(r"<[^>]+>", " ", txt)
+    txt = re.sub(r"\s+", " ", txt)
+    return [x.strip() for x in re.split(r"(?<=[.!?])\s+", txt) if x.strip()]
+
+
 fails = []
+for p in PAGES:
+    for sent in visible_sentences(claim_context(open(p, encoding="utf-8").read())):
+        if "One Life" in sent and re.search(r"\d", sent):
+            fails.append("%s  a sentence naming One Life carries a number. The approval "
+                         "is name-only, never a member-growth figure: %r" % (p, sent))
+        if "Leap" in sent:
+            rest = sent.replace(LEAP_APPROVED, "")
+            if re.search(r"\d", rest):
+                fails.append("%s  a sentence naming Leap carries a number beyond the "
+                             "approved %r: %r" % (p, LEAP_APPROVED, sent))
+
 for p in PAGES:
     body = claim_context(open(p, encoding="utf-8").read())
     for name in NEVER_ON_SITE:
@@ -96,7 +131,8 @@ for p in PAGES:
                         break
 
 print("  scope: %d pages enumerated from disk" % len(PAGES))
-print("  guarding: Cuban wording + adjacent next step + no photograph; ICM attribution")
+print("  guarding: Cuban wording + adjacent next step + no photograph; ICM attribution;")
+print("            never-on-site names; One Life name-only; Leap only with %r" % LEAP_APPROVED)
 if fails:
     print("\nRESULT: FAIL")
     for f in fails:

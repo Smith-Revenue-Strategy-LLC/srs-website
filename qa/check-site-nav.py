@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Gate for the holding-company site nav. Replaces qa/retired/check-nav-dropdown.py.
+"""Gate for the site nav. Replaces qa/retired/check-nav-dropdown.py.
 
-RULING: Rodney Smith, 2026-09-26 (_ops/rules/srs-holding-company-positioning.md, Q2).
-The site is a holding company now. The nav is exactly:
+RULING: Rodney Smith, 2026-12-07 (LinkedIn v2 alignment, Projects/SRS Website/10-plan/
+2026-12-07-linkedin-v2-alignment-diff-plan-v1.md, call A: products DEMOTED, not deleted).
+The nav is exactly:
 
     Home, About, FAQ, Contact      -> the four company pages on this site
-    BidStrike, SLED Radar          -> OUT to bidstrike.cloud and sledradar.ai
+
+The products live in the footer Products column now. Superseded ruling (2026-09-26,
+holding-company era) added BidStrike and SLED Radar to the nav as outbound links.
 
 WHAT THIS ASSERTS, on every chrome page:
   1. the desktop row (ul.nav-links) and the mobile drawer (nav.site-nav) both exist
-     and carry exactly those six links, in that order, with those hrefs
+     and carry exactly those four links, in that order, with those hrefs
   2. the drawer is the same list as the desktop row. Below 1080px the drawer is the
      ONLY navigation (styles.css hides .nav-links there), so a link missing from it
      is missing from the site on a phone
@@ -61,10 +64,11 @@ ALL = sorted(glob.glob("*.html"))
 PAGES = [p for p in ALL if not is_chromeless(read(p))]
 RETIRED = [p for p in ALL if p not in PAGES]
 
-# THE RULED LIST. Order is asserted: company pages first, then products, and
-# BidStrike leads every product list (ruled 2026-08-29, restated 2026-09-26).
+# THE RULED LIST. Order is asserted. Products left the nav 2026-12-07 (demoted to the
+# footer); PRODUCTS stays as an empty list so the product-link assertions below keep
+# working if a product is ever ruled back in.
 INTERNAL = [("Home", "/"), ("About", "/about"), ("FAQ", "/faq"), ("Contact", "/contact")]
-PRODUCTS = [("BidStrike", "bidstrike.cloud"), ("SLED Radar", "sledradar.ai")]
+PRODUCTS = []
 LABELS = [l for l, _ in INTERNAL] + [l for l, _ in PRODUCTS]
 
 A_RE = re.compile(r"<a\b([^>]*)>(.*?)</a>", re.S)
@@ -118,7 +122,7 @@ for p in PAGES:
         ls = links(block)
         got = [l for l, _ in ls]
         if got != LABELS:
-            fails.append("%s  %s links are %s\n      ruled (2026-09-26):  %s"
+            fails.append("%s  %s links are %s\n      ruled (2026-12-07):  %s"
                          % (p, where, got, LABELS))
         for label, a in ls:
             href = a.get("href", "")
@@ -180,5 +184,5 @@ if fails:
     for f in fails:
         print("  " + f)
     sys.exit(1)
-print("\nRESULT: PASS - row and drawer identical on %d pages, six ruled links, "
-      "products out in a new tab, no link to a stub or a missing file" % len(PAGES))
+print("\nRESULT: PASS - row and drawer identical on %d pages, four ruled links, "
+      "no product links, no link to a stub or a missing file" % len(PAGES))

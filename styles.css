@@ -654,6 +654,11 @@ p {
   color: var(--ink);
 }
 
+/* Non-link cards (the homepage "What I build" band, 2026-12-07) do not lift. */
+.solution-chip-static:hover {
+  transform: none;
+}
+
 /* Capped on HEIGHT, not width, for the same reason as .path-card-brands: the two
    lockups are different aspects, so a width cap renders them at two different
    visual weights. */
@@ -703,6 +708,18 @@ p {
 
 .lane-band-foot a:hover,
 .lane-band-foot a:focus-visible {
+  border-bottom-color: var(--green);
+}
+
+/* About story link to the homepage proof strip (2026-12-07). Same treatment. */
+.story-panel p a {
+  color: var(--green);
+  border-bottom: 1px solid rgba(39, 64, 136, 0.45);
+  font-weight: 700;
+}
+
+.story-panel p a:hover,
+.story-panel p a:focus-visible {
   border-bottom-color: var(--green);
 }
 
@@ -3186,25 +3203,29 @@ body.nav-menu-open .sticky-booking-cta {
   font-weight: 800;
 }
 
-.story-panel .proof-list {
+.story-panel .proof-list,
+.lane-band .proof-list {
   max-width: 880px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.story-panel .proof-list li {
+.story-panel .proof-list li,
+.lane-band .proof-list li {
   position: relative;
   padding: 10px 0 10px 22px;
   color: var(--teal);
   border-bottom: 1px solid rgba(var(--green-rgb), 0.14);
 }
 
-.story-panel .proof-list li:last-child {
+.story-panel .proof-list li:last-child,
+.lane-band .proof-list li:last-child {
   border-bottom: 0;
 }
 
-.story-panel .proof-list li::before {
+.story-panel .proof-list li::before,
+.lane-band .proof-list li::before {
   content: "";
   position: absolute;
   left: 2px;

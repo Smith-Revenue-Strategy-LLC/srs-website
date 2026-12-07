@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Smith Revenue Strategy | Home of BidStrike and SLED Radar</title>
+    <title>Smith Revenue Strategy | RevOps and GTM engineering for relationship-led sales teams</title>
     <meta
       name="description"
-      content="Smith Revenue Strategy is a holding company. It owns two software products built for construction: BidStrike and SLED Radar."
+      content="Rodney Smith builds the engine behind trust-based selling: referral programs, account scoring, routing, and clean CRM data for relationship-led sales teams on HubSpot and GoHighLevel."
     >
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
@@ -16,18 +16,18 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="canonical" href="https://smithrevenuestrategy.com/">
     <!-- Machine-readable metadata identifies the LEGAL ENTITY, so name and
-         legalName both carry ", LLC" (ruled 2026-09-23). Organization, not
-         ProfessionalService: since 2026-09-26 SRS is a holding company that owns
-         two products and sells no services. -->
+         legalName both carry ", LLC" (ruled 2026-09-23). ProfessionalService again
+         since 2026-12-07: the holding-company framing (2026-09-26) is retired and
+         the site tells the same story as Rodney's LinkedIn. -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
+      "@type": "ProfessionalService",
       "@id": "https://smithrevenuestrategy.com/#organization",
       "name": "Smith Revenue Strategy, LLC",
       "legalName": "Smith Revenue Strategy, LLC",
       "url": "https://smithrevenuestrategy.com",
-      "description": "Smith Revenue Strategy, LLC is a holding company. It owns two software products built for construction: BidStrike and SLED Radar.",
+      "description": "Smith Revenue Strategy, LLC builds referral programs, account scoring, routing, and clean CRM data for relationship-led sales teams. It also owns two software products for construction, BidStrike and SLED Radar.",
       "slogan": "Freedom for the work only people can do.",
       "founder": {
         "@type": "Person",
@@ -96,16 +96,14 @@
             <small>Freedom for the work only people can do.</small>
           </span>
         </a>
-        <!-- HOLDING-COMPANY NAV, 2026-09-26. SRS owns two products and sells no
-             services, so the nav is the four company pages plus the two products,
-             which link straight out to their own sites. No booking CTA. -->
+        <!-- NAV, 2026-12-07 (LinkedIn v2 alignment). The four company pages only.
+             The products moved to the footer Products column (ruled: demote,
+             not delete). No booking CTA until the offer is ruled. -->
         <ul class="nav-links">
           <li><a href="/" aria-current="page">Home</a></li>
           <li><a href="/about">About</a></li>
           <li><a href="/faq">FAQ</a></li>
           <li><a href="/contact">Contact</a></li>
-          <li><a href="https://bidstrike.cloud/?utm_source=srs&amp;utm_medium=site&amp;utm_campaign=nav" target="_blank" rel="noopener">BidStrike</a></li>
-          <li><a href="https://sledradar.ai/?utm_source=srs&amp;utm_medium=site&amp;utm_campaign=nav" target="_blank" rel="noopener">SLED Radar</a></li>
         </ul>
         <div class="nav-spacer"></div>
         <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
@@ -117,73 +115,84 @@
         <a href="/about">About</a>
         <a href="/faq">FAQ</a>
         <a href="/contact">Contact</a>
-        <a href="https://bidstrike.cloud/?utm_source=srs&amp;utm_medium=site&amp;utm_campaign=nav" target="_blank" rel="noopener">BidStrike</a>
-        <a href="https://sledradar.ai/?utm_source=srs&amp;utm_medium=site&amp;utm_campaign=nav" target="_blank" rel="noopener">SLED Radar</a>
       </nav>
     </header>
 
     <main id="top">
-      <!-- HERO. Holding-company home, 2026-09-26. The lede is the approved brand
-           paragraph from _ops/rules/srs-holding-company-positioning.md, word for
-           word. Copy it from there on any change; do not re-word it here. -->
+      <!-- HERO. LinkedIn v2 alignment, 2026-12-07. H1 is LinkedIn About line one,
+           word for word; the lede is About paragraph two, trimmed.
+           No offer page, no price, no booking link until the offer is ruled. -->
       <section class="hero hero-solo" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <h1 id="hero-title">Home of BidStrike and SLED Radar.</h1>
+          <h1 id="hero-title">I build the engine behind trust-based selling.</h1>
           <p class="hero-lede">
-            Smith Revenue Strategy is a holding company. It owns two software products built
-            for construction: BidStrike, for commercial subcontractors deciding which private
-            bids to chase, and SLED Radar, for contractors selling into schools, cities,
-            counties, and state agencies. Each product has its own site, and that's where the
-            work happens.
+            Revenue operations and GTM engineering for relationship-led sales teams. Most
+            teams don't have a lead problem. They have a data problem that looks like one,
+            and a referral habit nobody has turned into a system.
           </p>
+          <div class="hero-actions">
+            <a class="btn btn-amber" href="/contact">Email me</a>
+          </div>
         </div>
       </section>
 
-      <!-- PRODUCT BAND. Same .solution-chip cards as before, but each one now links
-           straight OUT to the product's own site. The SRS brief pages that used to
-           sit in between were retired with the consulting pages on 2026-09-26.
-           BidStrike leads every product list (ruled 8/29). -->
-      <section class="lane-band" id="products" aria-labelledby="lane-band-title">
-        <p class="lane-band-eyebrow">The products</p>
-        <h2 id="lane-band-title">Two products. Both clear the path to the next award.</h2>
+      <!-- WHAT I BUILD. Same .lane-band + .solution-chip components the product band
+           used; the cards are not links, so they carry .solution-chip-static. -->
+      <section class="lane-band" id="what-i-build" aria-labelledby="build-title">
+        <p class="lane-band-eyebrow">What I build</p>
+        <h2 id="build-title">The plumbing behind the people who sell.</h2>
         <p class="lane-band-lede">
-          They are not two versions of the same tool. Most shops need one of them, not both.
+          On HubSpot and GoHighLevel, and I train your team to run it.
         </p>
 
         <div class="lane-band-grid">
-
-          <a class="solution-chip" href="https://bidstrike.cloud/?utm_source=srs&amp;utm_medium=site&amp;utm_campaign=home-products" target="_blank" rel="noopener">
-            <span class="solution-chip-mark">
-              <img src="/assets/images/brand/bidstrike-logo.png" alt="BidStrike" width="1542" height="261">
-            </span>
-            <strong>The invitations already arrive. There are more of them than anyone can read.</strong>
+          <div class="solution-chip solution-chip-static">
+            <strong>Referral and nomination programs</strong>
             <span class="solution-chip-body">
-              Every bid invite lands on one board, scored on fit, general contractor
-              quality, distance, and documents. The go or no-go call takes a minute
-              instead of an afternoon.
+              The habit your best people already have, turned into a system. Every
+              nomination tracked to who made it, so you can thank them and follow up.
             </span>
-            <span class="solution-chip-fit">Fits when most of your revenue arrives as an invitation to bid.</span>
-            <span class="solution-chip-go">Visit bidstrike.cloud</span>
-          </a>
-
-          <a class="solution-chip" href="https://sledradar.ai/?utm_source=srs&amp;utm_medium=site&amp;utm_campaign=home-products" target="_blank" rel="noopener">
-            <span class="solution-chip-mark">
-              <img src="/assets/images/brand/sled-radar.svg" alt="SLED Radar" width="752" height="146">
-            </span>
-            <strong>Public work is decided months before the solicitation posts.</strong>
+          </div>
+          <div class="solution-chip solution-chip-static">
+            <strong>Clean, filled CRM data</strong>
             <span class="solution-chip-body">
-              The signal is sitting in the open record: board minutes, capital plans,
-              funding votes. SLED Radar reads it, scores the entities worth the time, and
-              hands it back organized enough to feed the tools you already run.
+              Duplicates merged, missing phones and emails found and checked, and nothing
+              overwritten without a record of what was there.
             </span>
-            <span class="solution-chip-fit">Fits when you sell into schools, cities, counties, or state agencies.</span>
-            <span class="solution-chip-go">Visit sledradar.ai</span>
-          </a>
-
+          </div>
+          <div class="solution-chip solution-chip-static">
+            <strong>Scoring and routing</strong>
+            <span class="solution-chip-body">
+              One account score your reps can override, and requests that reach the right
+              rep while they're still warm.
+            </span>
+          </div>
+          <div class="solution-chip solution-chip-static">
+            <strong>Event Deal Briefs</strong>
+            <span class="solution-chip-body">
+              Before a show, your leaders get a brief on every active deal with someone in
+              the room, so the conversation picks up where the deal actually is.
+            </span>
+          </div>
         </div>
+      </section>
 
+      <!-- RECENT WORK. Ruled by Rodney 2026-12-07. In-house fintech work is
+           referenced, never named. Leap carries ONLY the approved stat. One Life Group
+           is named as a client with no member-growth numbers. qa/check-claims-gate.py
+           enforces both. -->
+      <section class="lane-band" id="recent-work" aria-labelledby="work-title">
+        <p class="lane-band-eyebrow">Recent work, in-house and for clients</p>
+        <h2 id="work-title">What it has done.</h2>
+        <ul class="proof-list">
+          <li>A referral program for Leap Development produced 130 nominations against a target of 30.</li>
+          <li>Event Deal Briefs for a 17-show calendar at a banking-infrastructure fintech. Before each show, the executive team got a briefing book on every active deal with someone in the room, so they could speak to it live. Booth packets and an hourly follow-up tracker came from the CRM.</li>
+          <li>4,600 financial institutions enriched with Clay and a banking tech-stack data source. Duplicates cleaned, public and email-sending domains attached, and every account stack-ranked for each rep's territory, so reps knew where their time paid back first.</li>
+          <li>Demo-request routing on complex territory rules. The right rep got an enriched contact and account brief within 60 seconds, and the first live request got a reply in 8 minutes.</li>
+          <li>A 0 to 100 account score built natively in HubSpot, with rep overrides that win.</li>
+        </ul>
         <p class="lane-band-foot">
-          Questions about either product, including support, go to that product's own site.
+          Clients so far: One Life Group, Leap Development, and a structural steel contractor.
         </p>
       </section>
 
@@ -193,7 +202,8 @@
         <div class="why-chip-copy">
           <p class="eyebrow" id="why-chip-title">Who's behind it</p>
           <p>
-            Rodney Smith founded Smith Revenue Strategy in Waco, Texas, in 2026.
+            Rodney Smith, Waco, Texas. 18 years in revenue: a decade carrying a bag, then
+            four years at Zebra Technologies building BDR teams and enablement.
           </p>
         </div>
         <p class="why-more"><a href="/about">Read Rodney's story</a></p>
@@ -205,7 +215,7 @@
         <div class="foot-brand">
           <img src="/assets/images/brand/srs-icon-reverse.svg" alt="" width="497" height="621">
           <p class="foot-brand-name">Smith Revenue Strategy</p>
-          <p>A holding company. Home of BidStrike and SLED Radar.</p>
+          <p>RevOps and GTM engineering for relationship-led sales teams.</p>
         </div>
         <div class="foot-col">
           <h5>Company</h5>

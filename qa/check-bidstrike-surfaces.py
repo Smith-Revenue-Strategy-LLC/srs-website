@@ -319,6 +319,10 @@ def _():
 #                  or collides with the header chip, at the narrowest desktop
 #                  width and at 1440px, and below the breakpoint the drawer is
 #                  reachable and each of its links is one line.
+# RE-RULED AGAIN 2026-12-07 (LinkedIn v2 alignment, call A: products demoted to
+# the footer). The nav carries ZERO bidstrike links again. The layout half
+# below stays: it measures the real property (no fold) whatever the link count.
+#
 # Why measure: "no bidstrike link" was a proxy for "no fold". The ruling adds
 # two links to the row, so the proxy is gone and only the real property is left
 # to check. A static count cannot see a fold; only layout can.
@@ -439,7 +443,7 @@ def _measure(pages, widths):
         srv.shutdown()
 
 
-@check("nav never folds: one outbound bidstrike link per nav, row fits in real layout")
+@check("nav never folds: no bidstrike link in the nav, row fits in real layout")
 def _():
     bad = []
     counts = set()
@@ -451,12 +455,9 @@ def _():
             continue
         for where, blk in (("row", row.group(0)), ("drawer", drawer.group(0))):
             bs = re.findall(r"<a\b[^>]*bidstrike\.cloud[^>]*>", blk)
-            if len(bs) != 1:
-                bad.append("%s: %s carries %d bidstrike links, ruled exactly 1 "
-                           "(2026-09-26)" % (page, where, len(bs)))
-            elif 'href="https://bidstrike.cloud/' not in bs[0]:
-                bad.append("%s: %s bidstrike link does not point OUT at "
-                           "https://bidstrike.cloud" % (page, where))
+            if len(bs) != 0:
+                bad.append("%s: %s carries %d bidstrike links, ruled 0 "
+                           "(2026-12-07: products demoted to the footer)" % (page, where, len(bs)))
             counts.add((where, blk.count("<a ")))
     if len({c for w, c in counts if w == "row"}) > 1 or len({c for w, c in counts if w == "drawer"}) > 1:
         bad.append("nav link count differs across pages: %s" % sorted(counts))
@@ -588,14 +589,16 @@ def _():
     # engine the opposite of the ruling, on the placement nobody sees on screen.
     # The sameAs link and the SoftwareApplication checks below are unchanged, and
     # the publisher @id they point at is now required to exist on the org node.
-    org = next((b for b in parsed if b.get("@type") == "Organization"), None)
+    # RE-RULED AGAIN 2026-12-07 (LinkedIn v2 alignment). SRS sells services again
+    # (RevOps and GTM engineering), so the org node may be ProfessionalService or
+    # Organization. The #organization @id, sameAs and publisher checks are unchanged.
+    org = next((b for b in parsed if b.get("@type") in ("Organization", "ProfessionalService")
+                and b.get("@id") == "https://smithrevenuestrategy.com/#organization"),
+               next((b for b in parsed if b.get("@type") in ("Organization", "ProfessionalService")), None))
     app = next((b for b in parsed if b.get("@type") == "SoftwareApplication"
                 and b.get("url") == "https://bidstrike.cloud"),
                next((b for b in parsed if b.get("@type") == "SoftwareApplication"), None))
 
-    if any(b.get("@type") == "ProfessionalService" for b in parsed):
-        bad.append("a ProfessionalService node is back. SRS sells no services "
-                   "since 2026-09-26; the node is an Organization")
     if org is None:
         bad.append("Organization node missing")
     else:
@@ -652,7 +655,8 @@ def _():
     # passing a live page with nothing on it.
     retired = ["work-together.html", "results.html", "is-this-you.html"]
     expected = {
-        "index.html": ["solution-chip", "utm_campaign=home-products"],
+        # RETIRED 2026-12-07 (products demoted): "index.html": ["solution-chip",
+        # "utm_campaign=home-products"]. The homepage carries no product band now.
         "contact.html": ["utm_campaign=contact"],
         "about.html": ["built-tray", "utm_campaign=about-tray"],
         # The card marker was renamed situation_c -> bid_desk on 2026-08-30:
@@ -678,7 +682,8 @@ def _():
                 bad.append("%s: missing %r" % (page, needle))
     for page in CHROME_PAGES:
         src = read(page)
-        for name in ("nav", "footer"):
+        # "nav" left this tuple 2026-12-07: products are out of the nav.
+        for name in ("footer",):
             if "utm_campaign=%s" % name not in src:
                 bad.append("%s: missing the site-wide %r placement" % (page, name))
     for page in retired:
@@ -725,10 +730,12 @@ def _():
                        "Strategy owns both products")
         if "Neither is a partner referral" not in body:
             bad.append("about.html: built-tray lost the partner-referral distinction")
+    # RE-RULED 2026-12-07 (LinkedIn v2 alignment, products demoted). The homepage
+    # no longer carries a brand paragraph about the products; its ownership
+    # statement moved into the Organization JSON-LD description.
     home = re.sub(r"\s+", " ", read("index.html"))
-    if ("Smith Revenue Strategy is a holding company. It owns two software products"
-            not in home):
-        bad.append("index.html: the brand paragraph no longer states ownership")
+    if "It also owns two software products for construction, BidStrike and SLED Radar" not in home:
+        bad.append("index.html: the Organization description no longer states ownership")
     return bad
 
 
@@ -968,8 +975,8 @@ def _():
     # stacking logos on one page while another placement loses its lockup, so the
     # floor is now pinned per placement. The nav, footer and contact placements
     # are text by design and are not in the list.
-    LOCKUP_PAGES = {"index.html": "home-products card",
-                    "about.html": "about-tray",
+    # index.html left this map 2026-12-07 (homepage product band removed).
+    LOCKUP_PAGES = {"about.html": "about-tray",
                     "faq.html": "faq answer"}
     for page, what in LOCKUP_PAGES.items():
         if not per_page.get(page):
