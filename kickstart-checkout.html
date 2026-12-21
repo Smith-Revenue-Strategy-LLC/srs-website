@@ -94,7 +94,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
   </g>
 </svg></div></div></header><main class="w co"><h1 id="h">One last step.</h1><p class="sub" id="lead">Your answers are saved. Your seat is held once checkout is done.</p>
 <div class="done"><div class="sum"><span><b>Executive AI Kickstart</b><br>Friday, January 22, 2027, 10 AM to noon Central, on Zoom</span><b>$250</b></div>
-<div class="sum" id="kr" hidden><span>One Life Group member key<br><span class="note">Stripe checks the key on the next screen</span></span><b>-$250</b></div>
+<div class="sum" id="kr" hidden><span>One Life Group member key<br><span class="note">Stripe checks the key on the next screen</span></span><b>-$150</b></div>
 <div class="tot" style="margin-top:0;border:0"><span>Due today</span><b id="due">$250</b></div>
 <a class="btn" id="pay" href="/kickstart">Pay with credit card</a><p class="note" id="n">Credit card only. You'll finish on Stripe's secure checkout page.</p></div>
 <section><h2>What happens next</h2><ul><li>Rodney emails your Zoom link and a get-ready list before January 22</li><li>Have a paid Claude plan and the Claude desktop app set up on your computer</li><li>Pick the one task you'd love to hand off</li></ul></section></main>
@@ -104,6 +104,6 @@ var $=function(i){return document.getElementById(i)},d=null,pay=window.KICKSTART
 try{d=JSON.parse(sessionStorage.getItem("kickstart"))}catch(x){}
 if(!d||!pay){$("h").textContent="Start with the sign-up form.";$("lead").textContent="It takes about two minutes, then you'll come back here to check out.";$("pay").textContent="Go to the sign-up form";$("n").hidden=true}
 else{if(d.first)$("h").textContent="One last step, "+d.first+".";
-if(d.key){$("kr").hidden=false;$("due").textContent="$0";$("pay").textContent="Confirm my seat";$("n").textContent="If Stripe shows $250, the key didn't match. Check it with Andrew before you pay."}
+if(d.key){$("kr").hidden=false;$("due").textContent="$100";$("n").textContent="If Stripe shows $250, the key didn't match. Check it with Andrew before you pay."}
 $("pay").href=pay+"?prefilled_email="+encodeURIComponent(d.email)+(d.key?"&prefilled_promo_code="+encodeURIComponent(d.key):"")}
 </script></body></html>

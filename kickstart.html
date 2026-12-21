@@ -96,7 +96,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
 <div class="hero"><div class="w"><p class="eye">Executive AI Kickstart. For owners and executives who use Claude.</p>
 <h1>Hand off one task you're tired of doing by hand.</h1>
 <p class="l">Two hours, live, with other owners and executives. You'll set up one real project on your own computer, so Claude knows your context, follows your rules, and brings the work back to you for the final say.</p>
-<div class="facts"><div><b>Friday, January 22, 2027</b>10 AM to noon Central, on Zoom</div><div><b>$250 per seat</b>Guests of members welcome</div><div><b>One Life Group members</b>Fee waived with your member key</div></div>
+<div class="facts"><div><b>Friday, January 22, 2027</b>10 AM to noon Central, on Zoom</div><div><b>$250 per seat</b>Limited to 20 seats</div><div><b>One Life Group members</b>$100 with your member key</div></div>
 <a class="btn" href="#signup">Save my seat</a></div></div>
 <div class="w grid"><main>
 <section><h2>What you walk away with</h2><ul class="walk"><li><b>A working project folder</b><span>Built live on your own computer, around one task that eats your time today. Your written brief and house rules live inside it.</span></li><li><b>One reviewed draft</b><span>A real piece of work from that folder, corrected by you before we hang up.</span></li><li><b>A plan for what's next</b><span>A folder map for the rest of your business, plus your next three projects for the first quarter.</span></li></ul></section>
@@ -113,7 +113,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
 <div class="f"><label for="cl">Your Claude plan today</label><select id="cl" name="claude_plan" required><option value="">Choose one</option><option>Pro or Max</option><option>Team or Enterprise</option><option value="unsure">Not sure</option><option value="none">No paid plan yet</option></select><p class="warn" id="cln" hidden>This session is for Claude users. You can still save a seat. Have a paid plan and the desktop app set up before January 22.</p></div>
 <fieldset><legend>Which one sounds like you today?</legend><label class="pick"><input type="radio" name="profile" value="1" required><span><b>Dial-up days</b>Poked at it. Not sure where it fits.</span></label><label class="pick"><input type="radio" name="profile" value="2" required><span><b>The search bar</b>I ask, it answers, I start over tomorrow.</span></label><label class="pick"><input type="radio" name="profile" value="3" required><span><b>Paper to digital</b>Same work, done faster.</span></label><label class="pick"><input type="radio" name="profile" value="4" required><span><b>The executive team</b>Like assistants who know my vision.</span></label></fieldset>
 <div class="f"><label for="ta">One task you'd love to hand off</label><textarea id="ta" name="task" required placeholder="The Monday report I rebuild by hand every week"></textarea></div>
-<div class="f"><label for="mk">One Life Group member key (optional)</label><input id="mk" name="member_key" autocomplete="off" autocapitalize="characters"><p class="note">Members: this waives your fee. It's checked at the next step.</p></div>
+<div class="f"><label for="mk">One Life Group member key (optional)</label><input id="mk" name="member_key" autocomplete="off" autocapitalize="characters"><p class="note">Members: this brings your seat to $100. It's checked at the next step.</p></div>
 <div class="tot"><span id="tl">Due today</span><b id="tv">$250</b></div>
 <button class="btn" id="go">Continue to payment</button><p class="note">Credit card only. Payment is handled by Stripe. We use your answers to run the session.</p></form>
 </aside></div>
@@ -127,7 +127,7 @@ var $=function(i){return document.getElementById(i)},open_=!!(window.KICKSTART&&
 if(!open_){$("mock").hidden=false;$("go").disabled=true;$("go").textContent="Sign-ups open soon"}
 $("ro").onchange=function(){var s=this.value==="senior";$("srn").hidden=!s;$("inv").required=s;$("invl").textContent=s?"Who's vouching for you?":"Who invited you? (optional)"};
 $("cl").onchange=function(){$("cln").hidden=!(this.value==="none"||this.value==="unsure")};
-$("mk").oninput=function(){var k=!!this.value.trim();$("tl").textContent=k?"With a valid member key":"Due today";$("tv").textContent=k?"$0":"$250";if(open_)$("go").textContent=k?"Continue to confirm":"Continue to payment"};
+$("mk").oninput=function(){var k=!!this.value.trim();$("tl").textContent=k?"With a valid member key":"Due today";$("tv").textContent=k?"$100":"$250"};
 $("f").onsubmit=async function(e){e.preventDefault();if(!open_)return;
 var d=Object.fromEntries(new FormData(this)),k=d.member_key.trim().toUpperCase().replace(/\s+/g,"-"),b=new URLSearchParams();
 d.route=k?"member key entered":"paying by card";
