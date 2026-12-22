@@ -35,12 +35,18 @@ input:not([type=radio]):not([type=checkbox]),select,textarea{width:100%;font:400
 .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-weight:600}.tot b{font-size:1.4rem}form .btn{width:100%;margin-top:12px}.btn:disabled{background:#d9deea;color:#495777;cursor:not-allowed}
 .done h2{margin-bottom:8px}.done p{margin-top:10px;color:var(--soft)}.done .btn{margin-top:18px}
 footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size:.87rem;color:var(--soft)}footer a{color:var(--n6)}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:44px;align-items:center}
+.anchor{margin:0;background:#16234a;border:1px solid rgba(195,207,235,.22);border-radius:14px;padding:30px 32px 28px}
+.anchor .no{display:flex;gap:26px;font-weight:700;font-size:2.5rem;line-height:1.1;letter-spacing:-.02em;color:#9fb0d6}.anchor s{text-decoration-line:line-through;text-decoration-color:var(--amber);text-decoration-thickness:5px}
+.anchor .yes{font-weight:700;font-size:2.35rem;line-height:1.08;letter-spacing:-.025em;color:var(--lime);margin-top:14px;text-wrap:balance}
+.anchor ul{list-style:none;padding:18px 0 0;margin-top:20px;border-top:1px solid rgba(195,207,235,.22);display:grid;gap:9px}.anchor li{display:flex;gap:11px;font-size:1.08rem;font-weight:500;color:#fff}.anchor li::before{content:"\2713";color:var(--lime);font-weight:700}
 .path{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:p;margin-bottom:16px}.path li{counter-increment:p;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 13px;font-size:.92rem;color:var(--soft)}.path li::before{content:counter(p);display:block;font-weight:700;font-size:1.5rem;line-height:1.1;color:#8a95ad}.path b{display:block;color:var(--ink);line-height:1.25;margin:4px 0}
 .path .from{border-color:var(--n6);background:#eef2fb}.path .from::before{color:var(--n6)}.path .to{background:var(--navy);color:#c3cfeb}.path .to b{color:#fff}.path .to::before{color:var(--lime)}
 .four{margin-top:14px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--n6);border-radius:8px;padding:12px 16px}.del{padding-left:20px;color:var(--soft)}.del li{margin-top:9px}.del b{color:var(--ink)}.terms{font-size:.87rem;line-height:1.5;color:var(--soft);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
 @media(max-width:900px){.path{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.hero .btn{display:inline-block}.hero{padding:38px 0 42px}aside{order:-1}}
-@media(max-width:560px){.walk,.two,.row{grid-template-columns:1fr}.with span{display:none}}
+@media(max-width:900px){.hg{grid-template-columns:minmax(0,1fr);gap:30px}}
+@media(max-width:560px){.anchor{padding:24px 22px}.anchor .no{font-size:2.1rem;gap:20px}.anchor .yes{font-size:2rem}.walk,.two,.row{grid-template-columns:1fr}.with span{display:none}}
 </style></head><body>
 <div class="mock" id="mock" hidden>Sign-ups open soon. Questions? Email rodney@smithrevenuestrategy.com.</div>
 <header><div class="w"><a class="brand" href="/"><svg class="srsi" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496.835 620.970" width="496.835" height="620.970" aria-label="Smith Revenue Strategy">
@@ -96,11 +102,12 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
     <path class="cls-2" d="M1638.52,807.91h37.12c22.06,0,35.78,12.51,35.78,31.47v.27c0,20.98-16.81,32.14-37.66,32.14h-18.7v30.26h-16.54v-94.15ZM1674.3,856.87c12.51,0,20.31-6.99,20.31-16.81v-.27c0-11.16-7.94-16.81-20.31-16.81h-19.23v33.9h19.23Z"/>
   </g>
 </svg></div></div></header>
-<div class="hero"><div class="w"><p class="eye">AI Kickstart. For owners and CEOs who use Claude.</p>
+<div class="hero"><div class="w hg"><div><p class="eye">AI Kickstart. For owners and CEOs who use Claude.</p>
 <h1>Know where to start with AI. Get it to follow your rules.</h1>
 <p class="l">Two hours, live, with other owners and CEOs. Skip the marketing on bots and agents. Watch live demos of real workflows that put time back in your day. Then set up one of your own, with your rules written down and the final say still yours.</p>
 <div class="facts"><div><b>Friday, January 22, 2027</b>10 AM to noon Central, on Zoom</div><div><b>$250 per seat</b>Limited seating</div><div><b>One Life Group members</b>$100 with your member key</div></div>
-<a class="btn" href="#signup">Save my seat</a></div></div>
+<a class="btn" href="#signup">Save my seat</a></div>
+<figure class="anchor"><p class="no"><s>Bots</s><s>Agents</s></p><p class="yes">Your personal assistant</p><ul><li>Time back in your day</li><li>A clear place to start</li><li>Follows your rules</li><li>Past the common pitfalls</li><li>You get the final say</li></ul></figure></div></div>
 <div class="w grid"><main>
 <section><h2>What you walk away with</h2><ul class="walk"><li><b>A place to start</b><span>A working project folder on your own computer, built around one task that eats your time today.</span></li><li><b>Your rules, written down</b><span>Your limits and constraints in a file Claude reads before it works, plus a simple way to check that it's following them.</span></li><li><b>The pitfalls to skip</b><span>Where people get stuck, how to see past the marketing on bots and agents, and what to take on next.</span></li></ul></section>
 <section><h2>From number two to number four</h2><ol class="path"><li><b>Curious</b><span>I've poked at it.</span></li><li class="from"><b>Search bar</b><span>I ask. It answers. I start over tomorrow.</span></li><li><b>Faster paperwork</b><span>Same work, done quicker.</span></li><li class="to"><b>Trusted assistant</b><span>It knows my business and brings me the work to approve.</span></li></ol><p>If you're at number two, you're in good company. We'll give you a clear vision for moving from two to four, and your first step toward it.</p><p class="four"><b>Already at number four?</b> Build on it. Bring your next project, or a workflow that repeats every week or month, and add it to what you have.</p></section>
@@ -112,7 +119,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
 <div class="row"><div class="f"><label for="fn">First name</label><input id="fn" name="first" autocomplete="given-name" required></div><div class="f"><label for="ln">Last name</label><input id="ln" name="last" autocomplete="family-name" required></div></div>
 <div class="f"><label for="em">Work email</label><input id="em" name="email" type="email" autocomplete="email" required></div>
 <div class="row"><div class="f"><label for="ph">Mobile</label><input id="ph" name="phone" type="tel" autocomplete="tel" required></div><div class="f"><label for="co">Company</label><input id="co" name="company" autocomplete="organization" required></div></div>
-<div class="f"><label for="ro">Your role</label><select id="ro" name="role" required><option value="">Choose one</option><option>Owner</option><option>CEO or President</option><option>Senior leader</option></select></div>
+<div class="f"><label for="ro">Your role</label><select id="ro" name="role" required><option value="">Choose one</option><option>Owner</option><option>CEO or President</option><option>Senior leader with AI strategy authority</option></select></div>
 <div class="f"><label for="inv" id="invl">Who invited you? (optional)</label><input id="inv" name="invited_by"></div>
 <div class="f"><label for="cl">Your Claude plan today</label><select id="cl" name="claude_plan" required><option value="">Choose one</option><option>Pro or Max</option><option>Team or Enterprise</option><option value="unsure">Not sure</option><option value="none">No paid plan yet</option></select><p class="warn" id="cln" hidden>This session is for Claude users. You can still save a seat. Have a paid plan and the desktop app set up before January 22.</p></div>
 <fieldset><legend>Which one sounds like you today?</legend><label class="pick"><input type="radio" name="profile" value="1" required><span><b>1. Curious</b>I've poked at it.</span></label><label class="pick"><input type="radio" name="profile" value="2" required><span><b>2. Search bar</b>I ask. It answers. I start over tomorrow.</span></label><label class="pick"><input type="radio" name="profile" value="3" required><span><b>3. Faster paperwork</b>Same work, done quicker.</span></label><label class="pick"><input type="radio" name="profile" value="4" required><span><b>4. Trusted assistant</b>It knows my business and brings me the work to approve.</span></label></fieldset>
