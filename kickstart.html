@@ -105,7 +105,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
 </svg></div></div></header>
 <div class="hero"><div class="w hg"><div><div class="hosts"><div><img src="/assets/images/events/rodney-teaching.jpg" width="310" height="310" alt="Rodney Smith teaching at the AI Enablement Workshop"><b>Rodney Smith</b><span>Smith Revenue Strategy</span></div><div><img src="/assets/images/events/andrew-teaching.jpg" width="400" height="400" alt="Andrew Mulford teaching a One Life Group session"><b>Andrew Mulford</b><span>One Life Group</span></div><div><i><svg role="img" aria-label="Claude Code" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#D97757" d="M21 10.5h3v3h-3v3h-1.5v3H18v-3h-1.5v3H15v-3H9v3H7.5v-3H6v3H4.5v-3H3v-3H0v-3h3v-6h18Zm-15 0h1.5v-3H6Zm10.5 0H18v-3h-1.5z"/></svg></i><b>Claude Code</b><span>Live demos</span></div></div><p class="eye">AI Kickstart. For owners and CEOs who use Claude.</p>
 <h1>Know where to start with AI. Get it to follow your rules.</h1>
-<div class="facts"><div><b>Friday, January 22, 2027</b>10 AM to noon Central, on Zoom</div><div><b>$250 per seat</b>Limited seating</div><div><b>One Life Group members</b>$100 with your member key</div></div>
+<div class="facts"><div><b>Friday, January 22, 2027</b>10 AM to noon Central, on Zoom</div><div><b>$250 per seat</b>Limited seating</div></div>
 <a class="btn" href="#signup">Save my seat</a></div>
 <figure class="anchor"><p class="no"><s>Bots</s><s>Agents</s></p><p class="yes">Your personal assistant</p><ul><li>Time back in your day</li><li>A clear place to start</li><li>Follows your rules</li><li>Past the common pitfalls</li><li>You get the final say</li></ul></figure></div></div>
 <div class="w grid"><main>
@@ -124,7 +124,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
 <div class="f"><label for="cl">Your Claude plan today</label><select id="cl" name="claude_plan" required><option value="">Choose one</option><option>Pro or Max</option><option>Team or Enterprise</option><option value="unsure">Not sure</option><option value="none">No paid plan yet</option></select><p class="warn" id="cln" hidden>This session is for Claude users. You can still save a seat. Have a paid plan and the desktop app set up before January 22.</p></div>
 <fieldset><legend>Which one sounds like you today?</legend><label class="pick"><input type="radio" name="profile" value="1" required><span><b>1. Curious</b>I've poked at it.</span></label><label class="pick"><input type="radio" name="profile" value="2" required><span><b>2. Search bar</b>I ask. It answers. I start over tomorrow.</span></label><label class="pick"><input type="radio" name="profile" value="3" required><span><b>3. Faster paperwork</b>Same work, done quicker.</span></label><label class="pick"><input type="radio" name="profile" value="4" required><span><b>4. Trusted assistant</b>It knows my business and brings me the work to approve.</span></label></fieldset>
 <div class="f"><label for="ta">One task or recurring workflow you'd love to hand off</label><textarea id="ta" name="task" required placeholder="The Monday report I rebuild by hand every week"></textarea></div>
-<div class="f"><label for="mk">One Life Group member key (optional)</label><input id="mk" name="member_key" autocomplete="off" autocapitalize="characters"><p class="note">Members: this brings your seat to $100. It's checked at the next step.</p></div>
+<div class="f"><label for="mk">Have a code? (optional)</label><input id="mk" name="member_key" autocomplete="off" autocapitalize="characters"><p class="note">One Life member? Get your code from <a href="mailto:andrew@1lifegroup.com">Andrew</a>.</p></div>
 <div class="tot"><span id="tl">Due today</span><b id="tv">$250</b></div>
 <p class="terms" id="terms">By participating, participants understand that AI considerations should be discussed with their internal IT professionals before implementation. Liability for Smith Revenue Strategy, LLC and One Life Consulting Group International, LLC is limited to the price paid for this workshop or $250, whichever is less.</p>
 <button class="btn" id="go">Continue to payment</button><p class="note">Credit card only. Payment is handled by Stripe. We use your answers to run the session.</p></form>
@@ -138,7 +138,7 @@ var POST="https://docs.google.com/forms/d/e/1FAIpQLScJIo5dOHyOh_tOirzwpzZdIIFT3J
 var $=function(i){return document.getElementById(i)},open_=!!(window.KICKSTART&&KICKSTART.pay);
 if(!open_){$("mock").hidden=false;$("go").disabled=true;$("go").textContent="Sign-ups open soon"}
 $("cl").onchange=function(){$("cln").hidden=!(this.value==="none"||this.value==="unsure")};
-$("mk").oninput=function(){var k=!!this.value.trim();$("tl").textContent=k?"With a valid member key":"Due today";$("tv").textContent=k?"$100":"$250"};
+$("mk").oninput=function(){var k=!!this.value.trim();$("tl").textContent=k?"With a valid code":"Due today";$("tv").textContent=k?"$100":"$250"};
 $("f").onsubmit=async function(e){e.preventDefault();if(!open_)return;
 var d=Object.fromEntries(new FormData(this)),k=d.member_key.trim().toUpperCase().replace(/\s+/g,"-"),b=new URLSearchParams();
 d.route=k?"member key entered":"paying by card";
