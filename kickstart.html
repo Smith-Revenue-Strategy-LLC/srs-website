@@ -115,7 +115,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
 <section><h2>Come ready</h2><div class="two"><div><h3>What you need</h3><ul><li>A paid Claude plan</li><li>The Claude desktop app, installed and signed in</li><li>Your own computer, not a phone or tablet</li></ul></div><div><h3>What to bring</h3><ul><li>One task or recurring workflow you do by hand and dread</li><li>Two or three past examples of it done well</li><li>No account numbers, passwords or private data</li></ul></div></div></section>
 <section><h2>Who's in the room</h2><p>This workshop is for owners and CEOs. Senior leaders are welcome to register. Seating is limited. Led by <b>Rodney Smith</b> of Smith Revenue Strategy and hosted with <b>Andrew Mulford</b> of One Life Group.</p></section>
 </main><aside id="signup">
-<div class="price"><p class="amt"><b>$250</b> per seat<span>Limited seating</span></p><p class="inc">Two live hours, with hands-on help setting up your own project.</p><div class="mem"><label for="mk">One Life Group member? Enter your code</label><input id="mk" form="f" name="member_key" autocomplete="off" autocapitalize="characters" placeholder="Member code"><p class="note" id="mn">Applies your member rate. Need the code? Ask <a href="mailto:andrew@1lifegroup.com">Andrew</a>.</p><p class="note" id="my" role="status" hidden><b>Your member rate is $100.</b> Stripe confirms the code at checkout.</p></div><p class="gt" id="guarantee"><b>Don't love it? You get your money back.</b>Join us on the 22nd. If it wasn't worth your time, email <a href="mailto:rodney@smithrevenuestrategy.com">Rodney</a> by Friday, January 29 and we'll refund what you paid.</p></div>
+<div class="price"><p class="amt"><b>$250</b> per seat<span>Limited seating</span></p><p class="inc">Two live hours, with hands-on help setting up your own project.</p><div class="mem"><label for="mk">One Life Group member? Enter your code</label><input id="mk" form="f" name="member_key" autocomplete="off" autocapitalize="characters" placeholder="Member code"><p class="note" id="mn">Applies your member rate. Need the code? Ask <a href="mailto:andrew@1lifegroup.com">Andrew</a>.</p><p class="note" id="my" role="status" hidden><b>Your member rate is $100.</b> Stripe confirms the code at checkout.</p><p class="note" id="mx" role="alert" hidden><b>That code didn't match.</b> Check it with <a href="mailto:andrew@1lifegroup.com">Andrew</a>, or continue at $250.</p></div><p class="gt" id="guarantee"><b>Don't love it? You get your money back.</b>Join us on the 22nd. If it wasn't worth your time, email <a href="mailto:rodney@smithrevenuestrategy.com">Rodney</a> by Friday, January 29 and we'll refund what you paid.</p></div>
 <form id="f"><h2>Save my seat</h2><p class="sub">Your answers shape the session, so everyone starts from the right place.</p>
 <div class="row"><div class="f"><label for="fn">First name</label><input id="fn" name="first" autocomplete="given-name" required></div><div class="f"><label for="ln">Last name</label><input id="ln" name="last" autocomplete="family-name" required></div></div>
 <div class="f"><label for="em">Work email</label><input id="em" name="email" type="email" autocomplete="email" required></div>
@@ -138,14 +138,20 @@ var POST="https://docs.google.com/forms/d/e/1FAIpQLScJIo5dOHyOh_tOirzwpzZdIIFT3J
 var $=function(i){return document.getElementById(i)},open_=!!(window.KICKSTART&&KICKSTART.pay);
 if(!open_){$("mock").hidden=false;$("go").disabled=true;$("go").textContent="Sign-ups open soon"}
 $("cl").onchange=function(){$("cln").hidden=!(this.value==="none"||this.value==="unsure")};
-$("mk").oninput=function(){var k=!!this.value.trim();$("tl").textContent=k?"With a valid code":"Due today";$("tv").textContent=k?"$100":"$250";$("mn").hidden=k;$("my").hidden=!k};
+/* Fingerprint of the member code, so the price here matches Stripe. Stripe still makes the final check. If the code changes in Stripe, change MK. */
+var MK="4b07fe4-110e993f",told="";
+function norm(){return $("mk").value.trim().toUpperCase().replace(/\s+/g,"-")}
+function fp(s){function g(a,n){a.forEach(function(c){n=Math.imul(n^c.charCodeAt(0),16777619)>>>0});return n.toString(16)}var a=s.split("");return g(a,0x811c9dc5)+"-"+g(a.reverse(),0x9747b28c)}
+function member(final){var k=norm(),ok=!!k&&fp(k)===MK,bad=final&&!!k&&!ok;$("tl").textContent=ok?"Member rate":"Due today";$("tv").textContent=ok?"$100":"$250";$("my").hidden=!ok;$("mx").hidden=!bad;$("mn").hidden=ok||bad;return ok}
+$("mk").oninput=function(){member(false)};$("mk").onchange=function(){member(true)};
 $("f").onsubmit=async function(e){e.preventDefault();if(!open_)return;
-var d=Object.fromEntries(new FormData(this)),k=d.member_key.trim().toUpperCase().replace(/\s+/g,"-"),b=new URLSearchParams();
-d.route=k?"member key entered":"paying by card";
+var d=Object.fromEntries(new FormData(this)),raw=norm(),ok=member(true),k=ok?raw:"",b=new URLSearchParams();
+if(raw&&!ok&&told!==raw){told=raw;$("mk").focus();$("mk").scrollIntoView({block:"center"});return}
+d.route=k?"member key entered":raw?"code did not match, paying $250":"paying by card";
 Object.keys(ID).forEach(function(n){b.append("entry."+ID[n],d[n]||"")});
 $("go").disabled=true;
 try{await fetch(POST,{method:"POST",mode:"no-cors",body:b});
 sessionStorage.setItem("kickstart",JSON.stringify({email:d.email,first:d.first,key:k}));location.href="/kickstart-checkout"}
 catch(x){$("go").disabled=false;alert("That didn't go through. Please try again, or email rodney@smithrevenuestrategy.com.")}};
-window.addEventListener("pageshow",function(){if(open_)$("go").disabled=false});
+window.addEventListener("pageshow",function(){if(open_)$("go").disabled=false;member(true)});
 </script></body></html>
