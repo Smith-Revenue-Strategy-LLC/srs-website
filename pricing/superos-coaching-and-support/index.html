@@ -16,25 +16,23 @@
       .pp h1{font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.06;letter-spacing:-.028em;max-width:18ch;margin:0}
       .pp .lead{font-size:1.15rem;line-height:1.55;color:var(--ink-soft);max-width:60ch;margin:16px 0 0}
       .pp h2{font-size:1.5rem;letter-spacing:-.015em;margin:0 0 14px}
-      .plans{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;margin-top:40px}
-      .plan{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px}
-      .plan.full{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
-      .plan h2{margin:0;font-size:1.35rem;color:inherit}
-      .pp .plan .amt{color:var(--ink);font-size:2.9rem;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:10px 0 0}
-      .pp .plan.full .amt{color:#fff}.amt small{color:inherit;font-size:1.05rem;font-weight:500;letter-spacing:0}
-      .term{margin:4px 0 0;color:var(--ink-soft)}.full .term{color:var(--on-navy-soft)}
-      .plan ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
-      .plan li{position:relative;line-height:1.45;padding-left:30px}
-      .plan li::before{content:"";position:absolute;left:4px;top:.32em;width:7px;height:12px;border:solid var(--navy-600);border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
-      .full li::before{border-color:var(--lime)}
-      .both{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:44px 0 0}
-      .both b{display:block}.both span{color:var(--ink-soft);line-height:1.5}
+      .cmp{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+      .cmp th,.cmp td{text-align:left;padding:15px 24px;border-top:1px solid var(--line);vertical-align:middle;line-height:1.4;font-weight:400}
+      .cmp thead th,.cmp thead td{border-top:0;padding:26px 24px;vertical-align:top;background:var(--canvas-2)}.cmp thead td{vertical-align:bottom;font-weight:650}
+      .cmp thead th.f{background:var(--navy-900);color:#fff}.cmp tbody th{font-weight:650}.cmp tbody .f{background:var(--canvas)}
+      .pp .cmp h2{margin:0;font-size:1.35rem;color:inherit}
+      .pp .cmp .amt{font-size:2.6rem;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:8px 0 0;color:inherit}.pp .cmp .amt small{font-size:1rem;font-weight:500;letter-spacing:0;color:inherit}
+      .pp .cmp .term{margin:8px 0 0;font-size:.95rem;color:var(--ink-soft)}.pp .cmp .f .term{color:var(--on-navy-soft)}
+      .dash{display:inline-block;width:18px;height:2px;background:var(--ink-faint);vertical-align:middle}
+      .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
       .rowz{margin:52px 0 0}.rowz dl{margin:0;border-top:1px solid var(--line)}
       .rowz dl>div{display:grid;grid-template-columns:260px 1fr;gap:20px;padding:15px 0;border-bottom:1px solid var(--line)}
       .rowz dt{font-weight:650}.rowz dd{margin:0;color:var(--ink-soft);line-height:1.5}
       .cta{margin:44px 0 0;display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center}
       .asof{color:var(--ink-soft);font-size:.95rem;margin:0}
-      @media(max-width:800px){.pp{padding-top:40px}.plans,.both{grid-template-columns:minmax(0,1fr)}.rowz dl>div{grid-template-columns:1fr;gap:3px}.plan{padding:24px 22px}}
+      @media(max-width:800px){.pp{padding-top:40px}.rowz dl>div{grid-template-columns:1fr;gap:3px}
+        .cmp,.cmp thead,.cmp tbody{display:block}.cmp tr{display:grid;grid-template-columns:1fr 1fr}.cmp thead td{display:none}.cmp thead th{padding:18px 16px}
+        .pp .cmp .amt{font-size:2rem}.pp .cmp .amt small{display:block}.cmp tbody th{grid-column:1/-1;padding:14px 16px 4px}.cmp tbody td{border-top:0;padding:4px 16px 14px}.cmp tbody .f{background:none}}
     </style>
   </head>
   <body>
@@ -74,29 +72,23 @@
       <h1>SuperOS Coaching and Support</h1>
       <p class="lead">SuperOS sets each person up to work with Claude from their own files, under one set of company rules. This plan keeps it working as your team and the tools change.</p>
 
-      <div class="plans">
-        <section class="plan full" aria-labelledby="full">
-          <h2 id="full">Full</h2>
-          <p class="amt">$2,000 <small>a month</small></p>
-          <p class="term">3-month plan, then you choose again</p>
-          <ul><li><b>One new-person SuperOS setup every 3 months</b></li><li>30 minutes with Rodney, every other week</li><li>A private workshop every month</li><li>Small fixes and improvements</li><li>Company rules kept current</li><li>Ongoing rollout and usage coaching</li></ul>
-        </section>
-        <section class="plan" aria-labelledby="base">
-          <h2 id="base">Base</h2>
-          <p class="amt">$1,500 <small>a month</small></p>
-          <p class="term">Month to month, 30 days' notice</p>
-          <ul><li>One 45-minute meeting a month</li><li>Fixes when something breaks</li><li>Company rules checked once a quarter</li><li>Rollout and usage coaching at the monthly meeting</li></ul>
-        </section>
-      </div>
-
-      <section class="rowz" aria-labelledby="inboth">
-        <h2 id="inboth">In both plans</h2>
-        <div class="both" style="margin-top:0">
-          <div><b>Replies by the next business day</b></div>
-          <div><b>Office hours</b><span>Shared with other clients.</span></div>
-          <div><b>Claude updates</b><span>What changed, and what to do about it.</span></div>
-        </div>
-      </section>
+      <table class="cmp">
+        <thead><tr><td>Benefits</td>
+          <th scope="col" class="f"><h2>Full</h2><p class="amt">$2,000 <small>a month</small></p><p class="term">For growing teams. 3-month plan, then you choose again.</p></th>
+          <th scope="col"><h2>Base</h2><p class="amt">$1,500 <small>a month</small></p><p class="term">For settled teams. Month to month, 30 days' notice.</p></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">New-person SuperOS setup</th><td class="f">One per quarter</td><td>$750 each</td></tr>
+          <tr><th scope="row">Calls with Rodney</th><td class="f">30 minutes, every other week</td><td>45 minutes, monthly</td></tr>
+          <tr><th scope="row">Private workshop</th><td class="f">Monthly</td><td><span class="dash" aria-hidden="true"></span><span class="sr">Not included</span></td></tr>
+          <tr><th scope="row">Fixes</th><td class="f">When something breaks</td><td>When something breaks</td></tr>
+          <tr><th scope="row">Improvements to your setup</th><td class="f">Small ones, as they come up</td><td><span class="dash" aria-hidden="true"></span><span class="sr">Not included</span></td></tr>
+          <tr><th scope="row">Company rules</th><td class="f">Kept current</td><td>Checked once a quarter</td></tr>
+          <tr><th scope="row">Rollout and usage coaching</th><td class="f">Ongoing</td><td>At the monthly call</td></tr>
+          <tr><th scope="row">Replies</th><td class="f">Next business day</td><td>Next business day</td></tr>
+          <tr><th scope="row">Office hours, shared with other clients</th><td class="f">Included</td><td>Included</td></tr>
+          <tr><th scope="row">Claude updates</th><td class="f">Included</td><td>Included</td></tr>
+        </tbody>
+      </table>
 
       <section class="rowz" aria-labelledby="details">
         <h2 id="details">Details</h2>
