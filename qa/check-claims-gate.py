@@ -69,6 +69,26 @@ def claim_context(html):
     return out
 
 
+# ALLOWED BY RODNEY 2026-12-29, on kickstart.html only. That page is co-hosted with One
+# Life Group, so it names Andrew Mulford as the host and carries a liability notice with a
+# dollar figure. Neither claims a result. Each entry is the EXACT text and is removed once,
+# so any new wording, a second use, or any other page still fails.
+ALLOWED_EXACT = {"kickstart.html": [
+    'alt="Andrew Mulford leading a One Life Group session"',
+    "<b>Andrew Mulford</b><span>One Life Group</span>",
+    'aria-label="Andrew Mulford on LinkedIn (opens in a new tab)"',
+    "Led by <b>Rodney Smith</b> of Smith Revenue Strategy and hosted with <b>Andrew Mulford</b> of One Life Group.",
+    "Liability for Smith Revenue Strategy, LLC and One Life Consulting Group International, LLC "
+    "is limited to the price paid for this workshop or $250, whichever is less.",
+]}
+
+
+def drop_allowed(page, html):
+    for text in ALLOWED_EXACT.get(page, []):
+        html = html.replace(text, " ", 1)
+    return html
+
+
 def visible_sentences(html):
     """Tag-stripped text of the claim context, split into sentences."""
     txt = re.sub(r"<!--.*?-->", " ", html, flags=re.S)
@@ -80,7 +100,7 @@ def visible_sentences(html):
 
 fails = []
 for p in PAGES:
-    for sent in visible_sentences(claim_context(open(p, encoding="utf-8").read())):
+    for sent in visible_sentences(claim_context(drop_allowed(p, open(p, encoding="utf-8").read()))):
         if "One Life" in sent and re.search(r"\d", sent):
             fails.append("%s  a sentence naming One Life carries a number. The approval "
                          "is name-only, never a member-growth figure: %r" % (p, sent))
@@ -91,7 +111,7 @@ for p in PAGES:
                              "approved %r: %r" % (p, LEAP_APPROVED, sent))
 
 for p in PAGES:
-    body = claim_context(open(p, encoding="utf-8").read())
+    body = claim_context(drop_allowed(p, open(p, encoding="utf-8").read()))
     for name in NEVER_ON_SITE:
         if name in body:
             fails.append("%s  client identity in an outcome-claim context -> %s. "
