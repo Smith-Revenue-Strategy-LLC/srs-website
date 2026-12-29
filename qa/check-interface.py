@@ -7,6 +7,9 @@ Each check is a thing Rodney saw on the live site:
   3. header and footer carried two different slogans
   4. lime side stripes, and lime type in the footer values
   5. every page sat on a different left edge
+Added later the same day with the un-slop pass (interface-taste rules 2.1, 2.4, 2.7, 4.5, 5.4):
+  6. no small-caps line above a heading, no gradient, no glow, no dot between facts,
+     no arrow on a row, and small text comes in one size (--type-small)
 Pages are read from disk, never from a list.
 """
 import glob, os, re, sys
@@ -55,6 +58,25 @@ for f in sorted(glob.glob("*.html") + glob.glob("pricing/**/*.html", recursive=T
     for m in re.finditer(r'class="(eyebrow|terminal-label|lane-band-eyebrow)"[^>]*>[^<]*SuperOS', t):
         bad.append("%s: SuperOS sits in an all-caps label, add eyebrow-name" % f)
 
+# The small-caps line above a heading is gone from every page, and its styles with it.
+for f in sorted(glob.glob("*.html") + glob.glob("pricing/**/*.html", recursive=True)):
+    t = re.sub(r"<!--.*?-->", "", open(f).read(), flags=re.S)
+    if re.search(r'class="[^"]*(eyebrow|terminal-label)', t):
+        bad.append("%s: small-caps label above a heading is back" % f)
+    if 'class="brand-words"' in t:
+        main = t[t.find("<main"):t.find("</main>")]
+        if re.search(r"&middot;|\u00b7", main):
+            bad.append("%s: dot separator between facts" % f)
+        if re.search(r"&rarr;|\u2192", main):
+            bad.append("%s: arrow character on a row or button, use .chevron" % f)
+if "gradient(" in css:
+    bad.append("gradient is back in styles.css")
+for m in re.finditer(r"box-shadow:[^;]*\b0 0 \d\dpx[^;]*;", css):
+    bad.append("glow is back: " + m.group(0))
+for sel in (".offer-rows dt small", ".event-photo-strip figcaption", ".event-detail-list span"):
+    if not any("var(--type-small)" in b for b in rules(sel)):
+        bad.append("%s is off the one small text size (--type-small)" % sel)
+
 pages = 0
 for f in sorted(glob.glob("**/*.html", recursive=True)):
     s = open(f).read()
@@ -71,5 +93,5 @@ if pages < 7:
 print("checked styles.css and %d pages" % pages)
 for b in bad:
     print("  FAIL ", b)
-print("RESULT:", "FAIL" if bad else "PASS - slogan, type scale, stripes, footer color, left edge")
+print("RESULT:", "FAIL" if bad else "PASS - slogan, type scale, stripes, footer color, left edge, labels, gradients, separators")
 sys.exit(bool(bad))

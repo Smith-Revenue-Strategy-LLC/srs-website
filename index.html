@@ -136,8 +136,8 @@
     <main id="top">
       <!-- HERO. LinkedIn v2 alignment, 2026-12-07. H1 is LinkedIn About line one,
            word for word; the lede is About paragraph two, trimmed.
-           No offer page, no price, no booking link until the offer is ruled. -->
-      <section class="hero hero-solo" aria-labelledby="hero-title">
+           No price here. Book a call goes to /schedule, which asks the subject first. -->
+      <section class="hero hero-photo-row" aria-labelledby="hero-title">
         <div class="hero-copy">
           <h1 id="hero-title">I build the engine behind trust-based selling.</h1>
           <p class="hero-lede">
@@ -146,48 +146,49 @@
             and a referral habit nobody has turned into a system.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-amber" href="/contact">Email me</a>
+            <a class="btn btn-amber" href="/schedule">Book a call</a>
+            <a class="btn btn-ghost" href="/contact">Email me</a>
           </div>
         </div>
+        <img class="hero-photo" src="/assets/images/team/rodney-smith-720.jpg" alt="Rodney Smith" width="720" height="720">
       </section>
 
-      <!-- WHAT I BUILD. Same .lane-band + .solution-chip components the product band
-           used; the cards are not links, so they carry .solution-chip-static. -->
+      <!-- WHAT I BUILD. Plain text on the page ground (2026-12-29): on Home a box
+           means "click me", so only SuperOS and the About card keep one. -->
       <section class="lane-band" id="what-i-build" aria-labelledby="build-title">
-        <p class="lane-band-eyebrow">What I build</p>
-        <h2 id="build-title">The plumbing behind the people who sell.</h2>
+        <h2 id="build-title">The plumbing behind the people who sell</h2>
         <p class="lane-band-lede">
-          On HubSpot and GoHighLevel, and I train your team to run it.
+          I build on HubSpot and GoHighLevel, and I train your team to run it.
         </p>
 
         <div class="lane-band-grid">
-          <div class="solution-chip solution-chip-static">
-            <strong>Referral and nomination programs</strong>
-            <span class="solution-chip-body">
+          <div class="solution-chip">
+            <h3>Referral and nomination programs</h3>
+            <p>
               The habit your best people already have, turned into a system. Every
               nomination tracked to who made it, so you can thank them and follow up.
-            </span>
+            </p>
           </div>
-          <div class="solution-chip solution-chip-static">
-            <strong>Clean, filled CRM data</strong>
-            <span class="solution-chip-body">
+          <div class="solution-chip">
+            <h3>Clean, filled CRM data</h3>
+            <p>
               Duplicates merged, missing phones and emails found and checked, and nothing
               overwritten without a record of what was there.
-            </span>
+            </p>
           </div>
-          <div class="solution-chip solution-chip-static">
-            <strong>Scoring and routing</strong>
-            <span class="solution-chip-body">
+          <div class="solution-chip">
+            <h3>Scoring and routing</h3>
+            <p>
               One account score your reps can override, and requests that reach the right
               rep while they're still warm.
-            </span>
+            </p>
           </div>
-          <div class="solution-chip solution-chip-static">
-            <strong>Event Deal Briefs</strong>
-            <span class="solution-chip-body">
+          <div class="solution-chip">
+            <h3>Event Deal Briefs</h3>
+            <p>
               Before a show, your leaders get a brief on every active deal with someone in
               the room, so the conversation picks up where the deal actually is.
-            </span>
+            </p>
           </div>
         </div>
       </section>
@@ -196,7 +197,7 @@
            the one product spot on Home. BidStrike and SLED Radar stay demoted. -->
       <aside class="why-chip card-link" aria-labelledby="superos-chip-title">
         <div class="why-chip-copy">
-          <p class="eyebrow eyebrow-name" id="superos-chip-title">SuperOS</p>
+          <h2 id="superos-chip-title">SuperOS</h2>
           <p>
             A context layer for your business. It's a structured set of files that tells AI
             agents how you work, so workflows stay current as your team grows.
@@ -209,8 +210,7 @@
            referenced, never named. Leap carries ONLY the approved stat; qa/check-claims-gate.py
            enforces it. -->
       <section class="lane-band" id="recent-work" aria-labelledby="work-title">
-        <p class="lane-band-eyebrow">Recent work, in-house and for clients</p>
-        <h2 id="work-title">What it has done.</h2>
+        <h2 id="work-title">Recent work, in-house and for clients</h2>
         <ul class="proof-list">
           <li>A referral program for Leap Development produced 130 nominations against a target of 30.</li>
           <li>Event Deal Briefs for a 17-show calendar at a banking-infrastructure fintech. Before each show, the executive team got a briefing book on every active deal with someone in the room, so they could speak to it live. Booth packets and an hourly follow-up tracker came from the CRM.</li>
@@ -224,7 +224,7 @@
            they point at About, where it lives (ruled 2026-08-24). -->
       <aside class="why-chip card-link" aria-labelledby="why-chip-title">
         <div class="why-chip-copy">
-          <p class="eyebrow" id="why-chip-title">Who's behind it</p>
+          <h2 id="why-chip-title">Who's behind it</h2>
           <p>
             Rodney Smith, Waco, Texas. 18 years in revenue: a decade in direct sales, then
             four years at Zebra Technologies building BDR teams and enablement.
