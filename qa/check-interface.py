@@ -90,7 +90,35 @@ for f in sorted(glob.glob("**/*.html", recursive=True)):
 if pages < 7:
     bad.append("only %d pages found with a header, expected 7 or more" % pages)
 
-print("checked styles.css and %d pages" % pages)
+# The two Kickstart pages carry no site header, so they were outside every check above
+# until 2026-12-29. They share kickstart.css, held to the same rules.
+def kickstart_misses(css, page_src):
+    out = []
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    for pat, why in ((r"border-(left|top|right|bottom):\s*([2-9]|\d\d)px", "colored stripe"),
+                     (r"gradient\(", "gradient"), (r"(box|text)-shadow:", "shadow or glow"),
+                     (r"[;{]color:\s*(var\(--lime\)|#aef23f)", "lime text")):
+        out += ["%s is back: %s" % (why, m.group(0)) for m in re.finditer(pat, css)]
+    sizes = set(re.findall(r"font-size:\s*([^;}]+)", css))
+    out += ["text size off the scale: " + x for x in sorted(sizes)
+            if x not in ("var(--type-h1)", "var(--type-h2)", "var(--type-small)", "1rem")]
+    for f, t in page_src.items():
+        t = re.sub(r"<!--.*?-->|<svg.*?</svg>|<script.*?</script>", "", t, flags=re.S)
+        if "<style" in t or 'href="/kickstart.css"' not in t:
+            out.append("%s: styles must come from kickstart.css only" % f)
+        if re.search(r"&middot;|\u00b7|&rarr;|\u2192", t):
+            out.append("%s: dot separator or arrow character" % f)
+        if re.search(r"<p[^>]*>[^<]*</p>\s*<h1", t):
+            out.append("%s: small line above the title is back" % f)
+    return out
+
+KICK = sorted(glob.glob("kickstart*.html"))
+if len(KICK) < 2:
+    bad.append("expected both Kickstart pages, found %s" % KICK)
+bad += ["kickstart: " + x for x in kickstart_misses(open("kickstart.css").read(),
+                                                     {f: open(f).read() for f in KICK})]
+
+print("checked styles.css and %d pages, kickstart.css and %d pages" % (pages, len(KICK)))
 for b in bad:
     print("  FAIL ", b)
 print("RESULT:", "FAIL" if bad else "PASS - slogan, type scale, stripes, footer color, left edge, labels, gradients, separators")
