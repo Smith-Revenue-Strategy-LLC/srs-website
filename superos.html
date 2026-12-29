@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SuperOS | Smith Revenue Strategy</title>
-    <meta name="description" content="SuperOS puts your business into plain files Claude reads before it works. Setup for one person or a whole company, with coaching and support after.">
+    <title>SuperOS, a context layer for your business | Smith Revenue Strategy</title>
+    <meta name="description" content="SuperOS is a context layer for your business: a structured set of plain files that tells your AI agents how you work, so workflows stay current as your team grows.">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
@@ -24,11 +24,20 @@
             <small>Freedom for the work only people can do.</small>
           </span>
         </a>
-        <!-- NAV, 2026-12-07 (LinkedIn v2 alignment). The four company pages only.
-             The products moved to the footer Products column (ruled: demote,
-             not delete). No booking CTA until the offer is ruled. -->
+        <!-- NAV. Products menu added 2026-12-29 (Rodney): SuperOS, AI Collaborative
+             Waco, then Software Offerings. The phone drawer mirrors it. -->
         <ul class="nav-links">
           <li><a href="/">Home</a></li>
+          <li class="nav-drop">
+            <button class="nav-drop-trigger" type="button" aria-expanded="false" aria-controls="products-menu">Products</button>
+            <div class="nav-drop-panel" id="products-menu">
+              <a href="/superos" aria-current="page">SuperOS</a>
+              <a href="/events">AI Collaborative Waco</a>
+              <p class="nav-drop-label">Software Offerings</p>
+              <a href="https://bidstrike.cloud/?utm_source=srs&amp;utm_medium=site&amp;utm_campaign=nav" target="_blank" rel="noopener">BidStrike</a>
+              <a href="https://sledradar.ai/?utm_source=srs&amp;utm_medium=site&amp;utm_campaign=nav" target="_blank" rel="noopener">SLED Radar</a>
+            </div>
+          </li>
           <li><a href="/about">About</a></li>
           <li><a href="/faq">FAQ</a></li>
           <li><a href="/contact">Contact</a></li>
@@ -40,6 +49,12 @@
       </div>
       <nav class="site-nav mobile-nav" id="site-nav" aria-label="Primary">
         <a href="/">Home</a>
+        <p class="site-nav-label">Products</p>
+        <a class="site-nav-sub" href="/superos" aria-current="page">SuperOS</a>
+        <a class="site-nav-sub" href="/events">AI Collaborative Waco</a>
+        <p class="site-nav-label site-nav-label-sub">Software Offerings</p>
+        <a class="site-nav-sub" href="https://bidstrike.cloud/?utm_source=srs&amp;utm_medium=site&amp;utm_campaign=nav" target="_blank" rel="noopener">BidStrike</a>
+        <a class="site-nav-sub" href="https://sledradar.ai/?utm_source=srs&amp;utm_medium=site&amp;utm_campaign=nav" target="_blank" rel="noopener">SLED Radar</a>
         <a href="/about">About</a>
         <a href="/faq">FAQ</a>
         <a href="/contact">Contact</a>
@@ -49,54 +64,67 @@
     <!-- CONTACT, 2026-12-07 (was the holding-company version, 2026-09-26). Email only. The booking
          widget came out with the consulting pages; nothing here opens a calendar. -->
     <main class="content-page">
-      <!-- SUPEROS, 2026-12-29. No prices: only the Launch and Unity Setup prices are ruled,
+      <!-- SuperOS, 2026-12-29. No prices: only the Launch and Unity Setup prices are ruled,
            and the support prices on file belong to one client. Copy names the problem and
            never aims it at the reader (ruled 2026-08-28). -->
-      <p class="eyebrow eyebrow-name">SuperOS</p>
-      <h1>AI that starts out knowing your business.</h1>
+      <h1>SuperOS: a context layer for your business</h1>
       <p class="hero-lede">
-        SuperOS is your business, written into plain files Claude reads before it works.
-        I set it up with you, then I ride along while your team puts it to use.
+        It's a structured set of plain files that tells your AI agents how you work and how
+        you want your team to scale. When something changes, you update the file, and the
+        workflows that read it stay current.
       </p>
       <div class="hero-actions">
         <a class="btn btn-amber" href="/contact">Email me</a>
       </div>
 
       <section class="content-section" aria-labelledby="problem-title">
-        <h2 id="problem-title">Most AI starts from zero every time</h2>
-        <p>
-          Open a new chat and it's a smart stranger. It doesn't know your customers, how you
-          price, or how you talk. So the first few minutes go to explaining the company again.
-        </p>
-        <p>
-          Then it happens at every desk. Each person explains the business their own way, and
-          each one gets a different answer. What worked last week is buried in somebody's old chat.
-        </p>
-        <p>
-          The AI is plenty strong. What's missing is the business, written down where it can read it.
-        </p>
+        <h2 id="problem-title">What it solves</h2>
+        <div class="pes">
+          <h3>AI doesn't know how the business works</h3>
+          <dl class="offer-rows">
+            <div><dt>Problem</dt><dd>An agent only knows what it's been told. How a company really runs lives in people's heads, old emails, and last week's chat.</dd></div>
+            <div><dt>Example</dt><dd>A project manager asks AI for a quote follow-up. It reads fine, but it offers payment terms the company never gives. The manager explains the terms, again, and rewrites it.</dd></div>
+            <div><dt>Solution</dt><dd>SuperOS puts the terms, the voice, and the rules in files the agent reads first. The draft starts from how the company works, and the manager checks it before it goes out.</dd></div>
+          </dl>
+        </div>
+        <div class="pes">
+          <h3>What it knows goes out of date</h3>
+          <dl class="offer-rows">
+            <div><dt>Problem</dt><dd>Instructions get pasted into a chat or a workflow and forgotten. The business moves on. The instructions don't.</dd></div>
+            <div><dt>Example</dt><dd>Labor rates go up in March. One saved prompt still has the old rate, and in May a quote goes out too low.</dd></div>
+            <div><dt>Solution</dt><dd>In SuperOS, the rate lives in one place. Change it there, and each workflow that reads that file picks up the new rate on its next run.</dd></div>
+          </dl>
+        </div>
+        <div class="pes">
+          <h3>One person's setup doesn't scale to the team</h3>
+          <dl class="offer-rows">
+            <div><dt>Problem</dt><dd>Somebody gets good with AI, and all of it stays on their computer.</dd></div>
+            <div><dt>Example</dt><dd>The office manager builds a great weekly report. Then vacation comes, and nobody else can run it. The new hire starts with a blank chat.</dd></div>
+            <div><dt>Solution</dt><dd>SuperOS keeps company rules shared and personal files personal. The report is a written workflow the team can run, and a new hire starts with the company's way of working.</dd></div>
+          </dl>
+        </div>
       </section>
 
-      <section class="content-section" aria-labelledby="change-title">
-        <h2 id="change-title">What changes</h2>
-        <div class="lane-band-grid">
-          <div class="solution-chip solution-chip-static">
-            <strong>It knows the business</strong>
-            <span class="solution-chip-body">Your customers, your services, your voice, and how you like things done are already on file.</span>
+      <section class="content-section" aria-labelledby="inside-title">
+        <h2 id="inside-title">What's in the layer</h2>
+        <dl class="offer-rows">
+          <div>
+            <dt>Company rules <small>Shared by everyone</small></dt>
+            <dd>How you price, how you talk to customers, what needs an OK, and what's off limits.</dd>
           </div>
-          <div class="solution-chip solution-chip-static">
-            <strong>It has your rules</strong>
-            <span class="solution-chip-body">What it can do alone, what needs your OK, and what's off limits, all in writing.</span>
+          <div>
+            <dt>Personal files <small>One set per person</small></dt>
+            <dd>Their job, their customers, and how they like things done.</dd>
           </div>
-          <div class="solution-chip solution-chip-static">
-            <strong>It does the work</strong>
-            <span class="solution-chip-body">It opens the file, drafts the email, and sorts the folder. You check it and say yes.</span>
+          <div>
+            <dt>Workflows <small>One per job you hand off</small></dt>
+            <dd>The steps, the files to use, and where a person checks the work.</dd>
           </div>
-          <div class="solution-chip solution-chip-static">
-            <strong>You own it</strong>
-            <span class="solution-chip-body">Plain files in the drive you already use. They're yours if you switch AI tools or stop working with me.</span>
-          </div>
-        </div>
+        </dl>
+        <p>
+          It runs with Claude today. The files are yours, in the drive you already use, so they
+          stay with you if you change AI tools or stop working with me.
+        </p>
       </section>
 
       <section class="content-section" aria-labelledby="setup-title">

@@ -356,7 +356,7 @@ PROBE = r"""<script>
   var tg = document.querySelector(".nav-toggle");
   out.toggle = tg ? getComputedStyle(tg).display : "missing";
   if (ul && out.row !== "none") {
-    out.links = [].map.call(ul.querySelectorAll("a"), function (a) {
+    out.links = [].map.call(ul.querySelectorAll(":scope > li > a, :scope > li > button"), function (a) {
       var o = R(a); o.t = a.textContent.trim(); o.sw = a.scrollWidth; o.cw = a.clientWidth;
       var cs = getComputedStyle(a); o.lh = parseFloat(cs.lineHeight) || 1.2 * parseFloat(cs.fontSize);
       return o; });
@@ -443,7 +443,7 @@ def _measure(pages, widths):
         srv.shutdown()
 
 
-@check("nav never folds: no bidstrike link in the nav, row fits in real layout")
+@check("nav never folds: one bidstrike link per menu, row fits in real layout")
 def _():
     bad = []
     counts = set()
@@ -455,9 +455,9 @@ def _():
             continue
         for where, blk in (("row", row.group(0)), ("drawer", drawer.group(0))):
             bs = re.findall(r"<a\b[^>]*bidstrike\.cloud[^>]*>", blk)
-            if len(bs) != 0:
-                bad.append("%s: %s carries %d bidstrike links, ruled 0 "
-                           "(2026-12-07: products demoted to the footer)" % (page, where, len(bs)))
+            if len(bs) != 1:
+                bad.append("%s: %s carries %d bidstrike links, ruled 1 "
+                           "(2026-12-29: in the Products menu)" % (page, where, len(bs)))
             counts.add((where, blk.count("<a ")))
     if len({c for w, c in counts if w == "row"}) > 1 or len({c for w, c in counts if w == "drawer"}) > 1:
         bad.append("nav link count differs across pages: %s" % sorted(counts))

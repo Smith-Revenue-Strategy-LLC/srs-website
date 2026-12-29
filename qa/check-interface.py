@@ -30,6 +30,8 @@ for tag, tok in (("h1", "--type-h1"), ("h2", "--type-h2"), ("h3", "--type-h3"),
 for sel in (".content-page h1", ".page-hero h1", ".lane-band h2"):
     if any("font-size" in b for b in rules(sel)):
         bad.append("%s overrides the type scale" % sel)
+if re.search(r"box-shadow:\s*inset [2-9]px 0 0", css):
+    bad.append("side stripe is back, drawn as an inset shadow")
 for m in re.finditer(r"border-left:\s*([2-9]|\d\d)px", css):
     bad.append("colored side stripe is back: " + m.group(0))
 if any("--lime" in b for b in rules(".foot-principles dt")):
@@ -38,6 +40,20 @@ for sel in (".site-header", ".site-footer", ".content-page", ".privacy-page", ".
             ".page-hero", ".hero", ".lane-band", ".why-chip"):
     if not any("var(--gutter)" in b for b in rules(sel)):
         bad.append("%s is off the shared left edge (--gutter)" % sel)
+
+h1 = re.search(r"--type-h1:[^;]*?([\d.]+)rem\);", css)
+if not h1 or float(h1.group(1)) > 2.25:
+    bad.append("page titles can grow past 36px (--type-h1). Rodney, 2026-12-29: too big")
+
+# The name is SuperOS, always: never SUPEROS, Super OS or Superos, and never inside a
+# label the stylesheet turns to capitals.
+for f in sorted(glob.glob("*.html") + glob.glob("pricing/**/*.html", recursive=True)):
+    t = re.sub(r"<!--.*?-->", "", open(f).read(), flags=re.S)
+    for m in re.finditer(r"super\s?os\b", t, re.I):
+        if m.group(0) != "SuperOS" and t[m.start() - 1] not in "/-\"" and t[m.end()] not in "-":
+            bad.append("%s: %r must be written SuperOS" % (f, m.group(0)))
+    for m in re.finditer(r'class="(eyebrow|terminal-label|lane-band-eyebrow)"[^>]*>[^<]*SuperOS', t):
+        bad.append("%s: SuperOS sits in an all-caps label, add eyebrow-name" % f)
 
 pages = 0
 for f in sorted(glob.glob("**/*.html", recursive=True)):

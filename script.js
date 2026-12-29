@@ -123,6 +123,51 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeNav();
 });
 
+// Products menu. CSS opens it on hover and keyboard focus; this adds click and tap,
+// keeps aria-expanded honest, and lets Escape close it.
+document.querySelectorAll(".nav-drop").forEach((drop) => {
+  const trigger = drop.querySelector(".nav-drop-trigger");
+  const set = (open) => {
+    drop.classList.toggle("is-open", open);
+    trigger.setAttribute("aria-expanded", String(open));
+  };
+  const reset = () => {
+    drop.classList.remove("is-closed");
+    set(false);
+  };
+  drop.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") set(true);
+  });
+  drop.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "mouse") reset();
+  });
+  drop.addEventListener("focusin", (event) => {
+    if (event.target.matches(":focus-visible")) set(true);
+  });
+  drop.addEventListener("focusout", (event) => {
+    if (!drop.contains(event.relatedTarget)) reset();
+  });
+  trigger.addEventListener("pointerdown", (event) => {
+    // Decide before focus lands, or the first tap would open and shut it.
+    trigger.dataset.wasOpen = String(event.pointerType !== "mouse" && drop.classList.contains("is-open"));
+  });
+  trigger.addEventListener("click", () => {
+    const close = trigger.dataset.wasOpen === "true";
+    trigger.dataset.wasOpen = "false";
+    drop.classList.toggle("is-closed", close);
+    set(!close);
+  });
+  document.addEventListener("click", (event) => {
+    if (!drop.contains(event.target)) reset();
+  });
+  drop.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    trigger.focus();
+    drop.classList.add("is-closed");
+    set(false);
+  });
+});
+
 window.addEventListener("scroll", requestSiteHeaderUpdate, { passive: true });
 
 // Deep links and restored scroll positions land mid-page, so settle the

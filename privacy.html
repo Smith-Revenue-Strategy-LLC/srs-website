@@ -24,11 +24,20 @@
             <small>Freedom for the work only people can do.</small>
           </span>
         </a>
-        <!-- NAV, 2026-12-07 (LinkedIn v2 alignment). The four company pages only.
-             The products moved to the footer Products column (ruled: demote,
-             not delete). No booking CTA until the offer is ruled. -->
+        <!-- NAV. Products menu added 2026-12-29 (Rodney): SuperOS, AI Collaborative
+             Waco, then Software Offerings. The phone drawer mirrors it. -->
         <ul class="nav-links">
           <li><a href="/">Home</a></li>
+          <li class="nav-drop">
+            <button class="nav-drop-trigger" type="button" aria-expanded="false" aria-controls="products-menu">Products</button>
+            <div class="nav-drop-panel" id="products-menu">
+              <a href="/superos">SuperOS</a>
+              <a href="/events">AI Collaborative Waco</a>
+              <p class="nav-drop-label">Software Offerings</p>
+              <a href="https://bidstrike.cloud/?utm_source=srs&amp;utm_medium=site&amp;utm_campaign=nav" target="_blank" rel="noopener">BidStrike</a>
+              <a href="https://sledradar.ai/?utm_source=srs&amp;utm_medium=site&amp;utm_campaign=nav" target="_blank" rel="noopener">SLED Radar</a>
+            </div>
+          </li>
           <li><a href="/about">About</a></li>
           <li><a href="/faq">FAQ</a></li>
           <li><a href="/contact">Contact</a></li>
@@ -40,6 +49,12 @@
       </div>
       <nav class="site-nav mobile-nav" id="site-nav" aria-label="Primary">
         <a href="/">Home</a>
+        <p class="site-nav-label">Products</p>
+        <a class="site-nav-sub" href="/superos">SuperOS</a>
+        <a class="site-nav-sub" href="/events">AI Collaborative Waco</a>
+        <p class="site-nav-label site-nav-label-sub">Software Offerings</p>
+        <a class="site-nav-sub" href="https://bidstrike.cloud/?utm_source=srs&amp;utm_medium=site&amp;utm_campaign=nav" target="_blank" rel="noopener">BidStrike</a>
+        <a class="site-nav-sub" href="https://sledradar.ai/?utm_source=srs&amp;utm_medium=site&amp;utm_campaign=nav" target="_blank" rel="noopener">SLED Radar</a>
         <a href="/about">About</a>
         <a href="/faq">FAQ</a>
         <a href="/contact">Contact</a>

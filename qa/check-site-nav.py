@@ -64,12 +64,14 @@ ALL = sorted(glob.glob("*.html"))
 PAGES = [p for p in ALL if not is_chromeless(read(p))]
 RETIRED = [p for p in ALL if p not in PAGES]
 
-# THE RULED LIST. Order is asserted. Products left the nav 2026-12-07 (demoted to the
-# footer); PRODUCTS stays as an empty list so the product-link assertions below keep
-# working if a product is ever ruled back in.
-INTERNAL = [("Home", "/"), ("About", "/about"), ("FAQ", "/faq"), ("Contact", "/contact")]
-PRODUCTS = []
-LABELS = [l for l, _ in INTERNAL] + [l for l, _ in PRODUCTS]
+# THE RULED LIST. Order is asserted. RE-RULED by Rodney 2026-12-29: a Products menu is
+# back, holding SuperOS, AI Collaborative Waco, then "Software Offerings" with the two
+# products that have their own sites. PRODUCTS is label -> required host.
+INTERNAL = [("Home", "/"), ("SuperOS", "/superos"), ("AI Collaborative Waco", "/events"),
+            ("About", "/about"), ("FAQ", "/faq"), ("Contact", "/contact")]
+PRODUCTS = [("BidStrike", "bidstrike.cloud"), ("SLED Radar", "sledradar.ai")]
+LABELS = ["Home", "SuperOS", "AI Collaborative Waco", "BidStrike", "SLED Radar",
+          "About", "FAQ", "Contact"]
 
 A_RE = re.compile(r"<a\b([^>]*)>(.*?)</a>", re.S)
 ATTR_RE = re.compile(r'([\w-]+)\s*=\s*"([^"]*)"')
@@ -122,8 +124,11 @@ for p in PAGES:
         ls = links(block)
         got = [l for l, _ in ls]
         if got != LABELS:
-            fails.append("%s  %s links are %s\n      ruled (2026-12-07):  %s"
+            fails.append("%s  %s links are %s\n      ruled (2026-12-29):  %s"
                          % (p, where, got, LABELS))
+        if not -1 < block.find(">Products<") < block.find(">SuperOS<") \
+                < block.find(">Software Offerings<") < block.find(">BidStrike<"):
+            fails.append("%s  %s lost the Products / Software Offerings grouping" % (p, where))
         for label, a in ls:
             href = a.get("href", "")
             cur = a.get("aria-current")
@@ -184,5 +189,5 @@ if fails:
     for f in fails:
         print("  " + f)
     sys.exit(1)
-print("\nRESULT: PASS - row and drawer identical on %d pages, four ruled links, "
-      "no product links, no link to a stub or a missing file" % len(PAGES))
+print("\nRESULT: PASS - row and drawer identical on %d pages, Products "
+      "menu grouped as ruled, no link to a stub or a missing file" % len(PAGES))
