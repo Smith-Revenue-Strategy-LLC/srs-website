@@ -3787,3 +3787,54 @@ body > .site-footer {
 .hero-lede + .schedule-list {
   margin-top: 28px;
 }
+
+/* --- pictures (2026-12-29). Real photos show what happened; drawings from the
+   Kickstart deck teach an idea. Words first, picture second, on every screen. */
+.wide-photo {
+  display: block;
+  width: 100%;
+  max-width: 880px;
+  height: auto;
+  margin-top: 36px;
+  border-radius: var(--radius);
+}
+
+.picture-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: 32px clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+
+.picture-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.picture-row h3 {
+  margin-top: 20px;
+}
+
+.picture-row h3 + p {
+  margin: 4px 0 0;
+}
+
+.pes.picture-row {
+  margin-top: 44px;
+}
+
+.pes.picture-row h3 {
+  margin-top: 0;
+}
+
+.event-rule {
+  border-top: 1px solid var(--line-soft);
+}
+
+@media (max-width: 900px) {
+  .picture-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
