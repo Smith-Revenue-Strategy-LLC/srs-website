@@ -2981,6 +2981,18 @@ body.nav-menu-open .sticky-booking-cta {
   hyphens: auto;
 }
 
+/* A group inside a column: BidStrike and SLED Radar under Products (2026-12-29). */
+.foot-col h6 {
+  margin: 14px 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(214, 224, 248, 0.85);
+}
+
+.tray-group {
+  margin-top: 14px;
+}
+
 .foot-col a {
   display: block;
   padding: 5px 0;
@@ -3962,6 +3974,7 @@ body.nav-menu-open .sticky-booking-cta {
   grid-template-columns: minmax(0, 1fr);
 }
 
+.advisor-links a.in-link,
 .advisor-links a.bs-link {
   padding: 0;
   color: var(--navy-700);
@@ -3969,6 +3982,58 @@ body.nav-menu-open .sticky-booking-cta {
   border: 0;
   border-radius: 0;
   font-size: 0.95rem;
+}
+
+/* The name is always written SuperOS, never SUPEROS, even in a label. */
+.eyebrow-name {
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* --- /superos: offer rows and the plan table ------------------------------ */
+.offer-rows {
+  margin: 22px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.offer-rows > div {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 6px 28px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.offer-rows dt {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.offer-rows dt small {
+  display: block;
+  margin-top: 3px;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.offer-rows dd {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.content-page .content-section > p {
+  max-width: 720px;
+}
+
+.content-page .lane-band-grid {
+  margin-top: 22px;
+}
+
+@media (max-width: 760px) {
+  .offer-rows > div { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* --- the whole card is the target (interface-taste rule 8) -----------------

@@ -718,6 +718,8 @@ def _():
     # retired; its half of this check moves to the homepage, which now carries
     # the ownership statement in the brand paragraph. The partner-referral line is
     # asserted because it is the distinction this check was written to protect.
+    # 2026-12-29: SuperOS joined the tray, first, so "both / neither" became
+    # "all three / none of them". Same two facts, plus the order.
     bad = []
     about = read("about.html")
     tray = about.split('id="built-tray"', 1)
@@ -725,10 +727,12 @@ def _():
         bad.append("about.html: built-tray missing")
     else:
         body = re.sub(r"\s+", " ", tray[1].split("</details>", 1)[0])
-        if "Smith Revenue Strategy owns both products" not in body:
+        if "Smith Revenue Strategy owns all three" not in body:
             bad.append("about.html: built-tray does not state that Smith Revenue "
-                       "Strategy owns both products")
-        if "Neither is a partner referral" not in body:
+                       "Strategy owns all three products")
+        if not -1 < body.find("<h3>SuperOS</h3>") < body.find("bidstrike.cloud"):
+            bad.append("about.html: SuperOS is not the first product in built-tray")
+        if "None of them is a partner referral" not in body:
             bad.append("about.html: built-tray lost the partner-referral distinction")
     # RE-RULED 2026-12-07 (LinkedIn v2 alignment, products demoted). The homepage
     # no longer carries a brand paragraph about the products; its ownership
